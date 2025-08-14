@@ -1,0 +1,76 @@
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <title>Patient Dashboard</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #1c3b70, #4a90e2);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .dashboard-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      border: none;
+      color: white;
+      padding: 30px;
+    }
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      margin-bottom: 15px;
+    }
+    .info-box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .navbar {
+      background-color: #3f8cc0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark">
+  <div class="container-fluid">
+    <span class="navbar-brand"> Patient Dashboard</span>
+    <a href="{% url 'pacient_dashboard:logout' %}" class="btn btn-light">Logout</a>
+  </div>
+</nav>
+
+<!-- Dashboard Content -->
+<div class="container my-5">
+  <div class="dashboard-card text-center mx-auto" style="max-width:500px;">
+    {% if patient.profile_picture %}
+      <img src="{{ patient.profile_picture.url }}" alt="Patient Profile" class="profile-pic">
+    {% else %}
+      <img src="{% static 'login/de.jpg' %}" alt="Patient Profile" class="profile-pic">
+    {% endif %}
+    
+    <h4>{{ patient.first_name }} {{ patient.last_name }}</h4>
+    <p class="text-white-50">Patient</p>
+    <hr class="bg-white">
+
+    <div class="info-box"><strong>Email:</strong> {{ patient.email }}</div>
+    <div class="info-box"><strong>Username:</strong> {{ patient.username }}</div>
+    <div class="info-box"><strong>Address:</strong> {{ patient.address.line1 }}, {{ patient.address.city }}, {{ patient.address.state }} - {{ patient.address.pincode }}</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
